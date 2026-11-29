@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>100% PAWANSHI ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Caveat:wght@600&family=Nunito:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#1C1028;--red:#B51F3B;--blush:#650D25;--coffee:#F1E3D6;--rose:#B76E79;--w:#360711;--gold:#C5A16B}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--coffee);font:17px/1.7 Nunito,sans-serif;overflow-x:hidden}
+h1,h2{font-family:'Playfair Display',serif;color:var(--red);line-height:1.2;margin:.3em 0}
+h2{font-size:clamp(1.5rem,5vw,2.3rem);text-align:center}
+.hand{font-family:Caveat,cursive;font-size:1.4rem;color:var(--rose)}
+section{padding:70px 18px;max-width:760px;margin:auto;text-align:center}
+.letter{background:var(--w);border-radius:14px;padding:26px 22px;text-align:left;box-shadow:0 8px 24px #704b3a1f;border-left:5px solid var(--blush)}
+.letter p{margin:.7em 0}
+button{font:600 1rem Nunito,sans-serif;background:var(--red);color:#fff;border:0;border-radius:30px;padding:12px 26px;cursor:pointer;transition:.2s}
+button:hover{transform:scale(1.05)}button:focus-visible,.card:focus-visible{outline:3px solid var(--coffee);outline-offset:3px}
+.ghost{background:var(--blush);color:var(--coffee)}
+.big{font-size:4.5rem;display:block}
+.rv{opacity:0;transform:translateY(30px);transition:1s}.rv.in{opacity:1;transform:none}
+/* photos */
+.ph{margin:30px auto}.ph img{width:100%;height:auto;display:block;border-radius:6px}
+.slot{aspect-ratio:4/5;background:var(--blush);border:2px dashed var(--rose);border-radius:6px;display:flex;align-items:center;justify-content:center;padding:10px;font-size:.85rem;color:var(--coffee)}
+.polaroid{background:#fff;padding:14px 14px 10px;width:min(300px,85%);box-shadow:0 10px 28px #704b3a38;border-radius:4px;animation:float 5s ease-in-out infinite}
+.polaroid p{font-family:Caveat;font-size:1.3rem;margin:8px 0 0;color:var(--coffee)}
+.tilt{background:#fff;padding:12px;width:min(320px,85%);transform:rotate(-4deg);box-shadow:0 10px 25px #704b3a40;position:relative;border-radius:4px}
+.tilt:before{content:"";position:absolute;top:-12px;left:40%;width:90px;height:26px;background:#f7d8d5cc;transform:rotate(5deg)}
+.tilt p{font-family:Caveat;font-size:1.3rem;margin:6px 0 0}
+.duo{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap}
+.duo .main{background:#fff;padding:12px;border:2px solid var(--rose);border-radius:18px;width:min(280px,80%);box-shadow:0 8px 22px #704b3a30}
+.duo .side{width:110px;height:140px;border-radius:12px;border:2px dashed var(--blush);display:flex;align-items:center;justify-content:center;font-size:2.4rem}
+.orn{width:min(340px,88%);padding:16px;background:linear-gradient(135deg,#fff,var(--blush));border:4px double var(--red);border-radius:50% 50% 46% 46%/38% 38% 30% 30%;box-shadow:0 0 40px #d94b5555}
+.orn img,.orn .slot{border-radius:40% 40% 36% 36%/30% 30% 24% 24%}
+@keyframes float{50%{transform:translateY(-10px)}}
+/* gate */
+#gate{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:6px}
+#env{font-size:5rem;transition:.8s}#env.open{transform:scale(1.8) rotate(8deg);opacity:0}
+#main{display:none}
+.fl{position:fixed;bottom:-40px;pointer-events:none;z-index:50;animation:up 5s linear forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:20px}
+.card{perspective:900px;height:300px;cursor:pointer}
+.in2{position:relative;width:100%;height:100%;transition:.7s;transform-style:preserve-3d}
+.card.f .in2{transform:rotateY(180deg)}
+.fa,.fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.fa{background:var(--blush)}.fb{background:#fff;transform:rotateY(180deg);font-size:.88rem;text-align:left;overflow:auto;justify-content:flex-start;box-shadow:inset 0 0 0 2px var(--blush)}
+/* scale */
+#beam{width:300px;max-width:90%;height:8px;background:var(--coffee);margin:40px auto 0;border-radius:4px;transition:transform 1s;position:relative}
+.pan{position:absolute;top:8px;width:46%;background:var(--blush);border-radius:0 0 40px 40px;padding:8px;font-size:.85rem;cursor:pointer}
+/* progress */
+.ring{width:190px;height:190px;margin:auto;position:relative}
+.ring svg{transform:rotate(-90deg)}.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 2.4rem 'Playfair Display';color:var(--red)}
+/* heart / song */
+#heart{width:min(300px,80vw);height:min(300px,80vw);background:var(--red);margin:20px auto;cursor:pointer;clip-path:path('M150 270 C-60 120 40 -20 150 70 C260 -20 360 120 150 270Z');display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;transition:transform 1s;animation:beat 1.4s infinite;border:0;border-radius:0}
+@keyframes beat{50%{transform:scale(1.06)}}
+#player{display:none;background:#fff;border-radius:18px;padding:18px;box-shadow:0 8px 24px #704b3a30;margin-top:10px}
+/* game + proposal */
+.opt{display:block;width:100%;margin:8px 0;background:#fff;color:var(--coffee);border:2px solid var(--blush)}
+#yes{transition:transform .3s}
+#fin,#cel{display:none}
+#modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:99;padding:20px}
+#modal div{background:var(--cream);padding:28px;border-radius:18px;max-width:420px}
+
+/* ===== CINEMATIC PROPOSAL ===== */
+#prop{max-width:none;padding:0}
+#stage{position:relative;overflow:hidden;min-height:100vh;padding:70px 18px 100px;color:#F7D8D5;display:flex;flex-direction:column;align-items:center;gap:26px;
+background:radial-gradient(ellipse at 50% 15%,#9a2a5a66,transparent 60%),radial-gradient(circle at 12% 85%,#6b4aa066,transparent 50%),radial-gradient(circle at 88% 65%,#d94b5544,transparent 45%),linear-gradient(180deg,#2a0a1c,#4a0f26 45%,#2c1240)}
+#stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#e8d3a2 1px,transparent 1.6px),radial-gradient(#cdb8e6 1px,transparent 1.6px);background-size:90px 90px,140px 140px;background-position:0 0,40px 60px;opacity:.35;animation:tw 4s infinite alternate}
+@keyframes tw{to{opacity:.1}}
+#stage>:not(.pt):not(.tn){position:relative;z-index:2}
+#stage h2{color:#E8D3A2;text-shadow:0 0 20px #d94b5599}
+.glass{background:#ffffff14;border:1px solid #e8d3a255;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:18px;padding:22px;max-width:620px;text-align:left;box-shadow:0 0 40px #0006}
+.glass p{margin:.7em 0}
+.pt{position:absolute;top:-30px;z-index:1;background:linear-gradient(135deg,#ff5a6e,#8e1b3a);border-radius:150% 0 150% 0;opacity:.85;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translate(var(--dx),var(--dy)) rotate(540deg)}}
+.tn{position:absolute;bottom:-20px;z-index:1;color:#ff6b81;text-shadow:0 0 10px #ff2a4d;animation:rise linear forwards;pointer-events:none}
+@keyframes rise{to{transform:translate(var(--dx),calc(var(--dy)*-1));opacity:0}}
+.hb{position:relative;width:min(300px,78vw);aspect-ratio:300/270;perspective:900px;cursor:pointer;background:none;border:0;padding:0;border-radius:0;animation:beat 1.4s infinite;filter:drop-shadow(0 0 28px #ff2a4d) drop-shadow(0 0 70px #d94b5588)}
+.hb:hover{transform:none}
+.half{position:absolute;inset:0;transition:transform 1.6s cubic-bezier(.6,0,.2,1),opacity 1.2s .5s}
+.half svg{width:100%;height:100%;display:block}
+.half.l{clip-path:inset(0 50% 0 0);transform-origin:0 50%}
+.half.r{clip-path:inset(0 0 0 50%);transform-origin:100% 50%}
+.hb:after{content:"";position:absolute;inset:-30%;background:radial-gradient(circle,#fff6d8,#e8d3a2 20%,transparent 60%);opacity:0;transform:scale(.2);z-index:-1;transition:1.6s}
+.hb.open{animation:none}.hb.open:after{opacity:1;transform:scale(1.4)}
+.hb.open .l{transform:rotateY(-105deg);opacity:0}.hb.open .r{transform:rotateY(105deg);opacity:0}
+.hint{font-family:Caveat;font-size:1.5rem;color:#CDB8E6;animation:tw 1.6s infinite alternate}
+#reveal{display:none;flex-direction:column;align-items:center;gap:24px;max-width:640px}
+.rl{opacity:0;transition:opacity 1s}.rl.show{opacity:1}
+.words span{display:inline-block;opacity:0;transform:translateY(12px);filter:blur(6px);transition:1s;transition-delay:calc(var(--i)*70ms);margin-right:.28em}
+.rl.show .words span,.rl.show.words span{opacity:1;transform:none;filter:none}
+.q1{font:italic 600 clamp(2rem,8vw,3.4rem)/1.2 'Playfair Display',serif;color:#E8D3A2;text-shadow:0 0 24px #d94b55}
+.q2{font:2rem Caveat;color:#CDB8E6}.q3{font-size:1.1rem;line-height:1.8}
+.q4{font:600 clamp(1.4rem,5.5vw,2.2rem)/1.3 'Playfair Display',serif;color:#F7D8D5}
+.bt{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap}
+.byes{background:linear-gradient(135deg,#e0485f,#8e1b3a);color:#fff;box-shadow:0 0 24px #ff4d6dcc,inset 0 0 0 1px #e8d3a2;font-size:1.1rem;padding:14px 30px;position:relative;overflow:hidden}
+.byes:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,#fff6,transparent);transform:skewX(-20deg);animation:sh 3s infinite}
+@keyframes sh{to{left:130%}}
+.byes:hover{box-shadow:0 0 40px #ff4d6d,inset 0 0 0 1px #E8D3A2}
+.bno{background:#cdb8e622;color:#E8D3A2;border:1px solid #cdb8e6aa;backdrop-filter:blur(6px)}.bno:hover{box-shadow:0 0 20px #cdb8e688}
+#noBox{display:none;max-width:420px;text-align:center}
+#cel h2,#fin h2{color:#E8D3A2}#cel p{color:#F7D8D5}#fin .hand{color:#CDB8E6}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+#mc{position:fixed;right:14px;bottom:14px;z-index:70;display:none;align-items:center;gap:8px;background:#4a0f26dd;border:1px solid #e8d3a2aa;border-radius:30px;padding:6px 12px;backdrop-filter:blur(6px);box-shadow:0 0 16px #d94b5566}
+#mc button{padding:4px 10px;background:none;color:#E8D3A2;font-size:1.1rem}#mc input{width:70px;accent-color:#d94b55}
+#modal div{background:#3a0f26;color:#F7D8D5;border:1px solid #E8D3A2}#modal h2{color:#E8D3A2}
+
+/* ===== DARK LUXURY ROMANTIC REDESIGN ===== */
+html{background:#1C1028}
+body{background:none;color:#F1E3D6;font:500 1.22rem/1.75 'Cormorant Garamond',serif;letter-spacing:.01em}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% -10%,#650D25,transparent 60%),linear-gradient(180deg,#360711,#32102F 50%,#1C1028 75%,#4A0718)}
+body:after{content:"";position:fixed;inset:0;z-index:1000;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2{font-family:'Playfair Display',serif;color:#F3DFD3;text-shadow:0 0 24px #B51F3B66;letter-spacing:.03em}
+h2:after{content:"";display:block;width:80px;height:1px;margin:14px auto 0;background:linear-gradient(90deg,transparent,#C5A16B,transparent)}
+.hand{font-family:'Pinyon Script',cursive;font-size:1.8rem;color:#D9929B;line-height:1.4}
+@keyframes wr{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.rv.in .hand{animation:wr 2.4s ease-out .3s both}
+section{max-width:none;padding:90px max(18px,calc(50% - 360px))}
+main>section:nth-of-type(4n+1){background:radial-gradient(ellipse at 15% 20%,#650D25aa,transparent 65%),radial-gradient(ellipse at 90% 95%,#32102Faa,transparent 60%)}
+main>section:nth-of-type(4n+2){background:radial-gradient(ellipse at 85% 25%,#B51F3B33,transparent 55%),linear-gradient(180deg,transparent,#36071188,transparent)}
+main>section:nth-of-type(4n+3){background:radial-gradient(ellipse at 50% 50%,#4A0718cc,transparent 70%),radial-gradient(ellipse at 0% 100%,#B76E7922,transparent 50%)}
+main>section:nth-of-type(4n){background:linear-gradient(180deg,#1C102899,#32102F99,#1C102899),radial-gradient(ellipse at 70% 20%,#C5A16B14,transparent 50%)}
+.letter{background:linear-gradient(160deg,#4A0718dd,#32102Fdd);border:1px solid #B76E7955;border-left:3px solid #C5A16B;color:#F1E3D6;border-radius:6px;box-shadow:0 20px 50px #000a,inset 0 0 40px #0005;backdrop-filter:blur(6px);font-size:1.25rem}
+.letter b{color:#E2C58F}
+button{font:700 1.05rem 'Cormorant Garamond',serif;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(135deg,#B51F3B,#650D25);color:#F6E6D8;border:1px solid #C5A16B;box-shadow:0 0 18px #b51f3b66,inset 0 1px 0 #ffffff22}
+button:hover{box-shadow:0 0 30px #b51f3bcc,0 0 0 1px #C5A16B}
+.ghost{background:transparent;color:#C5A16B}
+button:focus-visible,.card:focus-visible{outline:2px solid #C5A16B}
+.hrt{display:block;margin:auto;height:auto;filter:drop-shadow(0 0 22px #B51F3B) drop-shadow(0 0 55px #B51F3B66)}
+.beat{animation:beat 1.5s infinite}
+.dv{font:2rem 'Playfair Display';color:#C5A16B;letter-spacing:.3em;margin-bottom:6px}.dv.sm{font-size:.85rem;text-transform:uppercase}
+.ted{display:block;font-size:1.8rem;filter:sepia(1) saturate(1.6) hue-rotate(-25deg) brightness(.75);margin:6px 0}
+.clock{font:600 3.4rem 'Playfair Display';color:#C5A16B;text-shadow:0 0 20px #C5A16B55}.clock i{animation:tw 1s infinite alternate;font-style:normal}.clock small{font-size:1rem;margin-left:8px;letter-spacing:.2em}
+#gate{background:radial-gradient(circle at 50% 40%,#650D25aa,transparent 60%),radial-gradient(circle at 50% 100%,#B51F3B33,transparent 50%);gap:10px}
+#gate h1{font-size:clamp(1.8rem,7vw,3rem)}#env{margin:10px 0}
+.med{padding:26px;border-radius:50%;background:radial-gradient(circle,#B51F3B33,transparent 70%)}
+.ph{margin:36px auto}
+.polaroid,.tilt{background:#E8D9C3;color:#4A0718;box-shadow:0 18px 40px #000b,0 0 30px #B51F3B33}
+.tilt:before{background:#C5A16Bcc}
+.polaroid p,.tilt p{font-family:'Pinyon Script';font-size:1.5rem;color:#650D25}
+.slot{background:#2a0a18;border:2px dashed #C5A16B88;color:#C5A16B;font-size:.95rem}
+.duo .main{background:#E8D9C3;color:#650D25;border:1px solid #C5A16B;border-radius:4px;box-shadow:0 18px 40px #000b}.duo .main p{font-family:'Pinyon Script';font-size:1.5rem;margin:6px 0 0}
+.duo .side{border:1px solid #C5A16B66;background:#4A071855;border-radius:50% 50% 8px 8px}
+.orn{background:linear-gradient(160deg,#650D25,#360711);border:3px double #C5A16B;box-shadow:0 0 60px #B51F3B88}
+.orn img,.orn .slot{border-radius:40% 40% 36% 36%/30% 30% 24% 24%}
+.fa{background:linear-gradient(160deg,#650D25,#360711);border:1px solid #C5A16B88;color:#E2C58F}
+.fa .big{font:600 3.4rem 'Playfair Display';color:#C5A16B}
+.fb{background:linear-gradient(160deg,#32102F,#1C1028);color:#F1E3D6;box-shadow:inset 0 0 0 1px #B76E7966;font-size:1rem}
+#beam{background:linear-gradient(90deg,#8a6a3d,#C5A16B,#8a6a3d)}
+.pan{background:linear-gradient(180deg,#4A0718,#32102F);border:1px solid #C5A16B88;color:#F1E3D6;font-size:.95rem}
+.ring circle:first-child{stroke:#3a1020}.ring circle#arc{stroke:#B51F3B;filter:drop-shadow(0 0 6px #B51F3B)}.ring b{color:#E2C58F}
+.opt{background:#32102F;color:#F1E3D6;border:1px solid #B76E7977;text-transform:none;letter-spacing:.02em;font-size:1.15rem}
+#player{background:#4A0718cc;border:1px solid #C5A16B88;color:#F1E3D6;box-shadow:0 0 30px #B51F3B55}
+#heart{clip-path:none;background:none;border:0;box-shadow:none;position:relative;width:min(300px,80vw);height:auto;padding:0;border-radius:0;filter:drop-shadow(0 0 30px #B51F3B)}
+#heart span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;letter-spacing:.18em;font-size:1rem;color:#F6E6D8;text-shadow:0 2px 10px #000}
+#heart .hrt{filter:none;width:100%!important}
+.fl{font-family:serif;text-shadow:0 0 10px currentColor}
+#gl{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.gpt{position:absolute;top:-30px;border-radius:150% 0 150% 0;background:linear-gradient(135deg,#B51F3B,#4A0718);opacity:.5;animation:gf linear forwards}
+@keyframes gf{to{transform:translate(var(--dx),110vh) rotate(500deg)}}
+.gm{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#C5A16B;box-shadow:0 0 8px #C5A16B;opacity:.7;animation:gr linear forwards}
+@keyframes gr{to{transform:translate(var(--dx),-110vh);opacity:0}}
+/* proposal palette */
+#stage{background:radial-gradient(ellipse at 50% 18%,#B51F3B44,transparent 55%),radial-gradient(circle at 10% 90%,#32102F,transparent 55%),radial-gradient(circle at 90% 70%,#650D2588,transparent 50%),linear-gradient(180deg,#360711,#4A0718 40%,#1C1028);color:#F1E3D6}
+#stage:before{background-image:radial-gradient(#C5A16B 1px,transparent 1.6px),radial-gradient(#B76E79 1px,transparent 1.6px)}
+#stage h2,#cel h2,#fin h2{color:#F3DFD3}.q1{color:#E2C58F!important}.q2{color:#D9929B!important;font-family:'Pinyon Script'!important;font-size:2.4rem!important}.q4{color:#F3DFD3!important}.hint{color:#C5A16B!important;font-family:'Pinyon Script'!important;font-size:1.8rem!important}
+.glass{background:#1C102866;border:1px solid #C5A16B55;color:#F1E3D6}
+.byes{border:1px solid #C5A16B;box-shadow:0 0 26px #B51F3Bcc,inset 0 0 0 1px #C5A16B55}.bno{background:#1C102866;color:#C5A16B;border:1px solid #B76E79aa}
+#noMsg,#fin .hand{color:#D9929B!important}#cel p{color:#F1E3D6}
+#mc{background:#360711dd;border:1px solid #C5A16Baa}#mc button{box-shadow:none;border:0;background:none;color:#C5A16B}
+#modal div{background:#360711;border:1px solid #C5A16B;color:#F1E3D6}
+</style></head><body>
+
+<!-- ============ CONFIG: EDIT YOUR PHOTO + SONG PATHS HERE ============ -->
+<script>
+const CONFIG={
+  song:"song.mp3",                 // 🎵 change song file here
+  photos:{                         // 📸 leave "" to show a labelled placeholder
+    opening:"pic1.jpg",                    // opening Polaroid  e.g. "photos/opening.jpg"
+    gurupurab:"pic2.jpg",                  // after Gurupurab (tilted scrapbook)
+    ordinary:"pic3.jpg",                   // between birthday & Date 4.0 (two-photo frame)
+    memories:"pic4.jpg",                   // near thank-you/memories (Polaroid)
+    future:"pic5.jpg"                      // FINAL photo after YES (ornamental frame)
+  }
+};
+</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="hg" cx="38%" cy="28%" r="85%"><stop offset="0" stop-color="#E5465F"/><stop offset=".35" stop-color="#B51F3B"/><stop offset=".7" stop-color="#650D25"/><stop offset="1" stop-color="#2a0410"/></radialGradient>
+<linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0008" stop-opacity=".65"/></linearGradient>
+<radialGradient id="hl"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<symbol id="H" viewBox="0 0 300 270"><path d="M150 255 C-50 120 40 -10 150 70 C260 -10 350 120 150 255Z" fill="url(#hg)"/><path d="M150 255 C-50 120 40 -10 150 70 C260 -10 350 120 150 255Z" fill="url(#hs)"/><ellipse cx="92" cy="62" rx="46" ry="20" transform="rotate(-32 92 62)" fill="url(#hl)"/><ellipse cx="205" cy="52" rx="14" ry="6" transform="rotate(30 205 52)" fill="url(#hl)" opacity=".5"/><path d="M150 255 C-50 120 40 -10 150 70 C260 -10 350 120 150 255Z" fill="none" stroke="#ff8a96" stroke-opacity=".3" stroke-width="2"/></symbol></defs></svg>
+<div id="gate">
+  <div data-photo="opening" data-cls="polaroid" data-cap="My favourite person, my favourite smile. ❤️"></div>
+  <div class="med"><svg class="hrt beat" style="width:150px" viewBox="0 0 300 270"><use href="#H"/></svg></div><span class="ted">🧸</span>
+  <h1>HEY, MY LITTLE MAKDU! ❤️</h1>
+  <p>Someone has a lot of thank-yous to give you.</p>
+  <p class="hand">Before you continue, I have something to tell you.</p>
+  <div id="env"><svg class="hrt beat" style="width:64px" viewBox="0 0 300 270"><use href="#H"/></svg></div>
+  <button id="openBtn">ENTER OUR LITTLE WORLD ♡</button>
+</div>
+
+<main id="main">
+
+<section class="rv"><div class="dv">❦</div>
+<h2>24 NOVEMBER — A DAY I WILL ALWAYS REMEMBER</h2><p class="hand">The day we bowed our heads together.</p>
+<div class="letter"><p>Priyanshi,</p>
+<p>First of all, a very, very big thank you. Bowing our heads together at the Gurudwara with my future partner was genuinely on my bucket list — and you helped me fulfil it. Having you beside me meant so much. Thank you for syncing with me and making that little dream come true.</p>
+<p>And then came lunch! We ate langar together, and OMG, that was genuinely one of the cutest moments of my life. Then our auto ride, Nachos being annoying, Shruti being… well, Shruti — but what I remember most is the bond we shared. And please don't worry about that embarrassing moment. It wasn't. I was happy, and I love you.</p></div><br>
+<button id="rem">REMEMBER OUR GURUPURAB DAY?</button>
+<p id="remT" class="hand" style="display:none">Two people, one auto ride, one langar meal, countless memories and one beautiful feeling.</p>
+<div data-photo="gurupurab" data-cls="tilt" data-cap="A little moment, a beautiful memory."></div></section>
+
+<section class="rv"><svg class="hrt beat" style="width:120px" viewBox="0 0 300 270"><use href="#H"/></svg>
+<h2>I THINK I REALLY LOVE YOU.</h2>
+<div class="letter"><p>That day, I realised something. When we love someone, even the things we might find awkward don't feel gross or weird. I realised how comfortable I am with you.</p>
+<p>So please, you don't need to keep saying sorry or feeling embarrassed about being yourself around me. I didn't feel weird. I LOVE YOU. Remember that.</p>
+<p>And yes, I am genuinely ready to bathe in your vomit if that's what loving you requires. 😭</p></div>
+<span class="ted" style="font-size:2.4rem">🧸😷🪣</span></section>
+
+<section class="rv"><div class="clock">11<i>:</i>59<small>PM</small></div>
+<h2>26 NOVEMBER — MY BIRTHDAY, YOUR LOVE</h2><p class="hand">11:59 PM</p>
+<div class="letter"><p>Thank you for your first wish and for your last wish of the day. You wished me at 11:59 PM, and I honestly found that so special.</p>
+<p>I know I am bad at expressing emotions. Sometimes it feels as though everything that happened with Bhavya took away my ability to express myself, trust people and feel things freely. But with you, I feel like I am living my life again. You are like my second and better birth — I don't mean that dramatically.</p>
+<p>You understood how deeply it affected me — my confidence, my emotions, the way I looked at myself — and you never made me feel stupid for it. You even understood the Maanav situation: I messaged him because he reminded me of Bhavya, and looking back, that wasn't fair to Maanav. He deserves to be known as Maanav. A simple hi and hello is enough. And I don't want that old closeness with Bhavya back. I want to move forward.</p>
+<p>Thank you for understanding me instead of judging me. I love you so much.</p></div></section>
+
+<section class="rv"><div class="duo"><div class="main" data-photo="ordinary" data-cls="" data-cap="You make ordinary days special."></div><div class="side"><svg class="hrt beat" style="width:80px" viewBox="0 0 300 270"><use href="#H"/></svg></div></div></section>
+
+<section class="rv"><div class="dv sm">Pacific Mall ✦ Shopping ✦ Mexican food ✦ A cab ride</div>
+<h2>PACIFIC MALL — DATE 4.0 ❤️</h2><p class="hand">28 November • scrapbook page</p>
+<div class="letter"><p>28 November was such a great day! Pacific Mall, shopping, Mexican food — SO yummy. That uncle managed to spoil our mood for a little while, but I enjoyed the day so much. And then came our scary, romantic, funny cab ride.</p>
+<p>Thank you for all the gifts, messages, surprises and so much love. I kept counting the money instead of simply saying thank you — I think I was overwhelmed because I wasn't used to someone doing so much for me. But I loved everything. Especially the watch! It is so cute.</p>
+<p>But more than the gifts, thank you for understanding me. You get me. The only time I say "you don't get me" is just to tease you.</p></div></section>
+
+<section class="rv"><h2>YOU TAKE CARE OF ME IN SO MANY WAYS.</h2><p class="hand">Tap a card</p>
+<div class="cards" id="cards"></div></section>
+
+<section class="rv"><div class="dv">❦</div>
+<h2>SOME CHAPTERS NEED TO END.</h2>
+<div class="letter"><p>Finally, I feel like I have started the process of overcoming Bhavya. It was much harder than I ever admitted. I hadn't truly moved on — I had simply learned to live around the memories.</p>
+<p>Bhavya messaging my sister, meeting Maanav, you coming into my life… it almost felt like life was asking me to stop holding on to the past. You made me realise Bhavya couldn't continue being my close friend, and I'm grateful.</p>
+<p>Think of it like a plant whose roots are still beneath the ground. It will take time for those roots to disappear. But I don't want to plant another tree in the same place just to avoid dealing with the old roots. I want to heal, not replace.</p></div></section>
+
+<section class="rv"><h2>A LITTLE SOMETHING WE NEED TO UNDERSTAND TOGETHER.</h2><p class="hand">Tap a side of the scale</p>
+<div id="beam"><div class="pan" id="pl" style="left:-4%"><b>PRIYANSHI'S WORLD</b><br>Shruti • Mahi • Nenshi</div><div class="pan" id="pr" style="right:-4%"><b>PAWAN'S WORLD</b><br>Maanav • Bhavya • Family</div></div><br><br><br><br><br>
+<div class="letter"><p>I want to talk about something that has been bothering me — this time, Shruti. I know you handle that friendship and I can't decide how you manage it. But I want us to apply the same understanding to both sides.</p>
+<p>From what I've observed, Shruti sometimes affects your tone, your actions and your mood. After our 28 November date, I felt I wasn't talking to my usual Priyanshi. I'm not saying this to blame her or make you choose. I know she's your safety net. But I think boundaries are important — you don't have to hide things, lie or get angry just to avoid a difficult conversation.</p>
+<p>I promise to apply the same boundaries to my own friendships. Neither of us should sacrifice our emotional health to maintain a friendship.</p>
+<p><b>We should be able to love each other without making each other fight for space.</b></p></div></section>
+
+<section class="rv"><h2>WHAT IS STOPPING US FROM BEING 100% PAWANSHI?</h2>
+<div class="ring"><svg width="190" height="190"><circle cx="95" cy="95" r="80" fill="none" stroke="#F7D8D5" stroke-width="16"/><circle id="arc" cx="95" cy="95" r="80" fill="none" stroke="#D94B55" stroke-width="16" stroke-linecap="round" stroke-dasharray="502.6" stroke-dashoffset="125.6" style="transition:stroke-dashoffset .05s"/></svg><b id="pct">95%</b></div><br>
+<button id="work">LET'S WORK ON OUR 100%</button>
+<p id="pctT" class="hand" style="display:none">Not by removing people from our lives, but by removing unnecessary fear, comparison, misunderstandings, secrecy and unresolved situations.</p>
+<div class="letter" style="margin-top:20px"><p>I don't want these names to keep occupying space in our relationship. I want Pawanshi to be about Pawan and Priyanshi — just us, understanding each other, growing together. I don't expect perfection. I just want honesty, effort and the willingness to work through things together.</p></div>
+<div data-photo="memories" data-cls="polaroid" data-cap="More memories with my favourite human."></div></section>
+
+<section class="rv"><h2>A THOUSAND THANK-YOUS WOULD STILL NOT BE ENOUGH.</h2>
+<div id="envS" style="cursor:pointer" tabindex="0" role="button" aria-label="Open letter"><svg class="hrt beat" style="width:120px" viewBox="0 0 300 270"><use href="#H"/></svg><p class="hand">tap the seal to open</p></div>
+<div class="letter" id="envL" style="display:none"><p>Thank you for writing messages for me, asking me out, planning things, supporting me when I needed it, caring about my skin, posture, gym routine and health, motivating me, listening to me.</p>
+<p>Thank you for understanding my family emotions, my Nani, the chappal story, Moorkhanand — and what I feel even when I can't explain it.</p>
+<p>And sorry for telling Mittu Baby you were sponsoring my party. I wasn't showing off — I was emotional, happy and wanted to share it. I struggle to express gratitude because I'm not used to this much care. But I notice it. I value it. And I love you for it.</p></div></section>
+
+<section class="rv"><div class="big" style="font-size:1rem"><svg class="hrt beat" style="width:190px" viewBox="0 0 300 270"><use href="#H"/></svg></div>
+<h2>PLEASE REMEMBER THIS.</h2>
+<div class="letter"><p>You never need to thank me for loving you. You never need to feel embarrassed about anything. I love you because you are you.</p>
+<p>I am not keeping a record. I don't want expensive gifts or perfect reactions. I just want you comfortable, happy, honest and yourself.</p>
+<p>I am happy to love you, take care of you and listen to you. And yes, I am still ready to bathe in your vomit. 😭❤️</p></div></section>
+
+<section class="rv"><h2>HOW WELL DO YOU KNOW PAWAN?</h2><div id="game" class="letter"></div></section>
+
+<section class="rv" style="min-height:90vh"><p class="hand">ONE LAST THING...</p><p>There's a song I want you to hear.</p>
+<button id="heart" aria-label="Click my heart"><svg class="hrt " style="width:300px" viewBox="0 0 300 270"><use href="#H"/></svg><span>CLICK MY HEART</span></button>
+<div id="player"><p class="hand" style="margin:0">🎵 Every time this song plays, remember that someone is smiling because of you.</p><p style="font-size:.8rem;margin:6px 0 0">(Our song has been playing since you entered — use the 🎵 control at the corner to pause.)</p></div></section>
+
+<section class="rv" id="prop"><div id="stage">
+<div class="dv">❦</div>
+<h2>MISS PRIYANSHI JOSHI, I HAVE A LITTLE QUESTION.</h2>
+<div class="glass"><p>Well, Priyanshi… I know we are not getting married tomorrow. We still have studies, careers, families and so much to figure out. But I am 21 now, and I think I'm allowed to book something for the future, just like we book tickets in advance.</p>
+<p>I'm not asking for an immediate decision — I'm asking whether you can imagine building that future with me. I want to grow with you, make mistakes, learn, build our careers, meet our families with confidence and eventually stand together on our wedding day.</p></div>
+<button class="hb" id="hb" aria-label="Open the heart"><div class="half l"><svg viewBox="0 0 300 270"><use href="#H"/></svg></div><div class="half r"><svg viewBox="0 0 300 270"><use href="#H"/></svg></div></button>
+<p class="hint" id="hint">♡ tap the heart to open it ♡</p>
+<div id="reveal">
+<h2 class="rl q1 words" style="text-align:center">Will you marry me someday? ❤️</h2>
+<p class="rl q2 words">So, my little Makdu...</p>
+<p class="rl q3 words">I am not asking you to marry me tomorrow. I am asking whether, someday, in five or six years, when we have grown, achieved our dreams and built our lives, you would like to build that life with me.</p>
+<p class="rl q4 words">Will you become Priyanshi Manghnani someday? ❤️</p>
+<div class="rl bt" id="btns"><button id="yes" class="byes">YES, MY FOREVER ❤️</button><button id="no" class="bno">NOT YET 🙈</button></div>
+<div id="noBox" class="glass"><p class="hand" id="noMsg" style="margin:0;color:#E8D3A2"></p><button class="bno" id="back" style="margin-top:12px">Back to the question</button></div>
+</div>
+<div id="cel"><svg class="hrt beat" style="width:110px" viewBox="0 0 300 270"><use href="#H"/></svg><h2>OFFICIALLY BOOKED FOR THE FUTURE! 💍</h2><p>You just made your Bandar the happiest person alive.</p><p>Terms and conditions: lots of coffee, cookies, dates, laughter and unlimited Pawanshi moments.</p></div>
+<div id="fin"><div data-photo="future" data-cls="orn" data-cap=""></div><h2>AND THIS IS MY FAVOURITE FUTURE — US. ❤️</h2><p class="hand">One day, many years from now, I hope we look at this and smile at how it all began.</p></div>
+</div></section>
+
+<section class="rv"><h2>THANK YOU FOR GIVING ME A REASON TO LOOK FORWARD TO TOMORROW.</h2>
+<div class="letter"><p>Priyanshi,</p><p>I don't know what life has planned for us. But I know I'm grateful for these days, these memories and the person you are.</p>
+<p>Thank you for making me stronger, happier, for listening, for understanding, for making me excited about life again. Thank you for being my friend, my favourite person and my little Makdu.</p><p>I love you so much. And I genuinely mean it.</p>
+<p><b style="color:var(--red)">100% PAWANSHI. ❤️</b></p><p class="hand">With love, your Bina Poonch Wala Bandar.</p></div></section>
+</main>
+
+<div id="modal"><div><h2>ERROR 404 😭</h2><p>Bandar's heart cannot process this many Nos.</p><p class="hand">Are you enjoying teasing your Bandar? Hehe. Take your time, my Makdu.</p><button id="close">Close & choose</button></div></div>
+<audio id="aud" preload="auto" loop></audio>
+<canvas id="fx"></canvas>
+<div id="mc"><button id="mcb" aria-label="Play or pause music">⏸</button><input type="range" id="mcv" min="0" max="1" step=".05" value=".7" aria-label="Volume"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+// ---- photos: builds frames from CONFIG ----
+document.querySelectorAll('[data-photo]').forEach(el=>{
+  const k=el.dataset.photo,src=CONFIG.photos[k],cap=el.dataset.cap;
+  el.className=(el.className+' ph '+el.dataset.cls).trim();
+  el.innerHTML=(src?`<img src="${src}" alt="Pawan and Priyanshi" loading="lazy">`:`<div class="slot">Photo placeholder: "${k}"<br>set CONFIG.photos.${k}</div>`)+(cap?`<p>${cap}</p>`:'');
+});
+function hearts(n=25){const g=['♥','✦','❦'],c=['#B51F3B','#C5A16B','#B76E79'];for(let i=0;i<n;i++){const e=document.createElement('span');e.className='fl';e.textContent=g[i%3];e.style.color=c[i%3];e.style.left=Math.random()*100+'vw';e.style.fontSize=14+Math.random()*22+'px';e.style.animationDelay=Math.random()*1.5+'s';document.body.append(e);setTimeout(()=>e.remove(),7000)}}
+const gl=document.createElement('div');gl.id='gl';document.body.append(gl);
+setInterval(()=>{if(document.hidden||$('main').style.display!='block')return;const g=Math.random()<.4,p=document.createElement('i');p.className=g?'gm':'gpt';p.style.left=Math.random()*100+'%';p.style.setProperty('--dx',Math.random()*200-100+'px');const d=12+Math.random()*10;p.style.animationDuration=d+'s';if(!g){const z=10+Math.random()*10;p.style.width=z+'px';p.style.height=z*1.3+'px'}gl.append(p);setTimeout(()=>p.remove(),d*1000)},1700);
+$('openBtn').onclick=()=>{$('env').classList.add('open');hearts();setTimeout(()=>{$('gate').style.display='none';$('main').style.display='block';window.scrollTo(0,0);watch()},900)};
+function watch(){const o=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});document.querySelectorAll('.rv').forEach(s=>o.observe(s))}
+$('rem').onclick=()=>{$('remT').style.display='block';hearts(12)};
+// flip cards
+const C=[['I','My Physical Health','Thank you for caring about my skin care, my posture, my physical health and the little things I ignore. Thank you for motivating me to join the gym and be more disciplined, and for reminding me to take care of myself.'],
+['II','My Emotional Health','Thank you for listening, and for understanding my emotions even when I struggle to explain them — my family, my Nani, the chappal incident. No one has taken the time to understand these details the way you do.'],
+['III','My Confidence','You helped me become stronger and bolder. I used to struggle to say no and feared confrontation. Now I can walk straight and stand up for myself. You helped me become a little more like the second Moorkhanand — and I love that version of myself.'],
+['IV','My Financial Difficulties','Thank you for supporting me when I needed help, for not making me feel small or embarrassed, and for being there when I needed someone.'],
+['V','My Birthday','Thank you for the gifts, messages, effort and surprises. I felt valued, loved and important — and that I am worth more than money or expensive gifts.']];
+$('cards').innerHTML=C.map(c=>`<div class="card" tabindex="0" role="button" aria-label="Flip card: ${c[1]}"><div class="in2"><div class="fa"><span class="big">${c[0]}</span><b>${c[1]}</b></div><div class="fb">${c[2]}</div></div></div>`).join('');
+document.querySelectorAll('.card').forEach(c=>{c.onclick=()=>c.classList.toggle('f');c.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();c.click()}}});
+// scale
+let tilt=0;const beam=$('beam');
+$('pl').onclick=()=>{tilt=-6;beam.style.transform='rotate(-6deg)'};$('pr').onclick=()=>{tilt=6;beam.style.transform='rotate(6deg)'};
+beam.onclick=e=>{if(e.target==beam){beam.style.transform='rotate(0)'}};
+// progress
+$('work').onclick=()=>{let p=75;const t=setInterval(()=>{p++;$('pct').textContent=p+'%';$('arc').style.strokeDashoffset=502.6*(1-p/100);if(p>=100){clearInterval(t);$('pctT').style.display='block';hearts(15)}},60)};
+// envelope
+const ev=()=>{$('envS').style.display='none';$('envL').style.display='block';hearts(10)};$('envS').onclick=ev;$('envS').onkeydown=e=>e.key=='Enter'&&ev();
+// game
+const Q=[['What is Pawan\'s most famous nickname?',['Bina Poonch Wala Bandar','Serious Panda','Lazy Potato'],0],
+['What is Pawan trying to become more disciplined about?',['Gym','Sleeping','Eating only cookies'],0],
+['What is one of Pawan\'s favourite memories?',['Empty Amity nights','Doing assignments','Waiting in queues'],0],
+['What does Pawan call Priyanshi?',['Makdu','Professor','Boss Lady'],0],
+['What does Pawan want most?',['More Pawanshi memories','Unlimited homework','A lifetime supply of broccoli'],0]];
+const bad=['Nope! The Bandar is offended 😭','Wrong, Makdu! Try again 🙈','Hehe… not even close 🍪'];let qi=0;
+function ask(){const g=$('game');if(qi>=Q.length){g.innerHTML='<span class="big">♥</span><h2>Congratulations, Makdu! You know your Bandar pretty well.</h2>';hearts(20);return}
+const q=Q[qi],order=q[1].map((t,i)=>[t,i]).sort(()=>Math.random()-.5);
+g.innerHTML=`<p class="hand">Question ${qi+1} of 5</p><b>${q[0]}</b>`+order.map(o=>`<button class="opt" data-i="${o[1]}">${o[0]}</button>`).join('')+'<p id="fb" role="status"></p>';
+g.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.i==q[2]){$('fb').textContent='Correct! 🥰';hearts(8);qi++;setTimeout(ask,1100)}else{$('fb').textContent=bad[Math.floor(Math.random()*bad.length)];b.disabled=true;b.style.opacity=.4}})}
+ask();
+// ===== MUSIC: ONE persistent audio element, started once by the ENTER button =====
+const aud=$('aud');aud.src=CONFIG.song;aud.volume=.7;
+const setMc=()=>$('mcb').textContent=aud.paused?'▶':'⏸';aud.onplay=aud.onpause=setMc;
+$('mcb').onclick=()=>aud.paused?aud.play().catch(()=>{}):aud.pause();
+$('mcv').oninput=e=>aud.volume=e.target.value;
+$('openBtn').addEventListener('click',()=>{aud.play().catch(()=>{});$('mc').style.display='flex'});
+// "click my heart" section: only a reveal, never touches audio
+$('heart').onclick=()=>{$('heart').style.transform='scale(1.5)';hearts(40);setTimeout(()=>{$('heart').style.display='none';$('player').style.display='block'},900)};
+// ===== PROPOSAL =====
+const stage=$('stage');let vis=false;
+new IntersectionObserver(e=>vis=e[0].isIntersecting,{threshold:.05}).observe(stage);
+function drift(cls,html){const p=document.createElement('i');p.className=cls;p.innerHTML=html||'';p.style.left=Math.random()*100+'%';p.style.setProperty('--dx',(Math.random()*160-80)+'px');p.style.setProperty('--dy',stage.offsetHeight+60+'px');const d=6+Math.random()*6;p.style.animationDuration=d+'s';if(cls=='pt'){const z=10+Math.random()*14;p.style.width=z+'px';p.style.height=z*1.3+'px'}else{p.style.fontSize=10+Math.random()*16+'px';p.style.fontStyle='normal'}stage.append(p);setTimeout(()=>p.remove(),d*1000+200)}
+const petals=n=>{for(let i=0;i<n;i++)setTimeout(()=>{drift('pt');drift('tn','♥')},i*60)};
+setInterval(()=>{if(vis){drift('pt');if(Math.random()<.6)drift('tn','♥')}},600);
+document.querySelectorAll('.words').forEach(e=>{e.innerHTML=e.textContent.split(' ').map((w,i)=>`<span style="--i:${i}">${w}</span>`).join('')});
+let opened=false;
+$('hb').onclick=()=>{if(opened)return;opened=true;$('hb').classList.add('open');$('hint').style.display='none';petals(40);
+ setTimeout(()=>{$('hb').style.display='none';$('reveal').style.display='flex';petals(25)},1800);
+ [['.q1',2100],['.q2',3900],['.q3',5500],['.q4',9500],['#btns',12000]].forEach(([q,t])=>setTimeout(()=>document.querySelector('#reveal '+q).classList.add('show'),t))};
+// fireworks + confetti on full-screen canvas
+const cv=$('fx'),cx=cv.getContext('2d');let P=[],on=false;
+const rs=()=>{cv.width=innerWidth;cv.height=innerHeight};rs();addEventListener('resize',rs);
+const cols=['#D94B55','#E8D3A2','#CDB8E6','#F7D8D5','#ff7a86','#fff'];
+function boom(){const x=cv.width*(.15+Math.random()*.7),y=cv.height*(.15+Math.random()*.4);for(let i=0;i<80;i++){const a=Math.random()*6.28,v=1.5+Math.random()*5;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:80,c:cols[i%6],r:2})}go()}
+function conf(){for(let i=0;i<150;i++)P.push({x:Math.random()*cv.width,y:-20-Math.random()*200,vx:Math.random()*4-2,vy:2+Math.random()*3,l:260,c:cols[i%6],r:4,k:1});go()}
+function go(){if(on)return;on=true;(function f(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l>0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.k?.02:.07;p.l--;cx.globalAlpha=Math.min(1,p.l/40);cx.fillStyle=p.c;p.k?cx.fillRect(p.x,p.y,p.r*2,p.r):(cx.beginPath(),cx.arc(p.x,p.y,p.r,0,6.3),cx.fill())});cx.globalAlpha=1;if(P.length)requestAnimationFrame(f);else on=false})()}
+// YES
+$('yes').onclick=()=>{$('modal').style.display='none';$('reveal').style.display='none';$('cel').style.display='block';$('cel').scrollIntoView({behavior:'smooth',block:'center'});
+ conf();for(let i=0;i<9;i++)setTimeout(boom,i*700);petals(60);hearts(40,['❤️','💖','🌹','✨']);
+ setTimeout(()=>{$('fin').style.display='block';$('fin').scrollIntoView({behavior:'smooth',block:'center'});petals(30)},6500)};
+// NOT YET: playful, never blocks the choice
+let n=0;const nm=['Ohooo, Makdu is thinking! 😭','My Bandar will wait patiently. 🥺','At least accept one more coffee date? ☕','Bandar is still smiling… and still here. ❤️'];
+$('no').onclick=()=>{n++;$('yes').style.transform=`scale(${1+Math.min(n,6)*.08})`;$('noMsg').textContent=nm[(n-1)%nm.length];$('noBox').style.display='block';hearts(6,['💔','🥺','❤️']);if(n==5)$('modal').style.display='flex'};
+$('back').onclick=()=>$('noBox').style.display='none';
+$('close').onclick=()=>$('modal').style.display='none';
+$('modal').onclick=e=>{if(e.target==$('modal'))$('modal').style.display='none'};
+</script></body></html>
